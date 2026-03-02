@@ -1,0 +1,13 @@
+# LiveKit Agents Framework
+livekit-agents>=0.12.0
+livekit-plugins-silero>=0.8.0
+
+# HTTP/WebSocket clients
+aiohttp>=3.9.0
+websockets>=12.0
+
+# Audio processing
+numpy>=1.24.0
+
+# Environment management
+python-dotenv>=1.0.0

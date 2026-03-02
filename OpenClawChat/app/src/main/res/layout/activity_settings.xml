@@ -1,0 +1,881 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_back"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="Settings"
+                android:textColor="@color/primary_cyan"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- ==================== OpenClaw Section ==================== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="OpenClaw Connection"
+            android:textColor="@color/primary_cyan"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <!-- OpenClaw URL -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="OpenClaw URL"
+            android:textColor="@color/label_gray"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etOpenClawUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input"
+            android:hint="http://your-server:port/v1/chat/completions"
+            android:inputType="textUri"
+            android:padding="14dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/hint_gray"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Auth Token -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Gateway Token"
+            android:textColor="@color/label_gray"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etOpenClawToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input"
+            android:hint="Your OpenClaw gateway token"
+            android:inputType="textPassword"
+            android:padding="14dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/hint_gray"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Test Connection -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Test Connection"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/secondary_purple"
+            app:cornerRadius="8dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvTestResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/hint_gray"
+            android:textSize="13sp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ==================== Voice Provider Selection ==================== -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_dark"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Voice Provider"
+            android:textColor="@color/primary_cyan"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select which AI voice service to use for TTS"
+            android:textColor="@color/hint_gray"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupVoiceProvider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <RadioButton
+                android:id="@+id/radioSarvam"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Sarvam AI"
+                android:textColor="@color/white"
+                android:buttonTint="@color/primary_cyan"
+                android:background="@drawable/bg_radio_button"
+                android:gravity="center"
+                android:checked="true" />
+
+            <RadioButton
+                android:id="@+id/radioElevenLabs"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="ElevenLabs"
+                android:textColor="@color/white"
+                android:buttonTint="@color/accent_pink"
+                android:background="@drawable/bg_radio_button"
+                android:gravity="center"
+                android:layout_marginStart="8dp" />
+
+        </RadioGroup>
+
+        <!-- ==================== Sarvam AI Section ==================== -->
+        <LinearLayout
+            android:id="@+id/sarvamSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sarvam AI (Voice)"
+            android:textColor="@color/primary_cyan"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Natural Indian voice for STT &amp; TTS"
+            android:textColor="@color/hint_gray"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Sarvam API Key -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sarvam AI API Key"
+            android:textColor="@color/label_gray"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etSarvamApiKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input"
+            android:hint="sk_xxxxxxxx_xxxxxxxxxxxxxxxxxxxxxx"
+            android:inputType="textPassword"
+            android:padding="14dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/hint_gray"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Voice Selection -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Voice (Bulbul v2 - 7 voices)"
+            android:textColor="@color/label_gray"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <Spinner
+            android:id="@+id/spinnerVoice"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_spinner"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Multi-language: Supports Hindi, English, Tamil, Telugu, Bengali, etc. with code-mixing"
+            android:textColor="@color/hint_gray"
+            android:textSize="11sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Hidden Language Spinner (kept for backward compatibility) -->
+        <Spinner
+            android:id="@+id/spinnerLanguage"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <!-- Speech Pace -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Speech Pace"
+                android:textColor="@color/label_gray"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvPaceValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1.3x"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/seekBarPace"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="15"
+            android:progress="8"
+            android:progressTint="@color/primary_cyan"
+            android:thumbTint="@color/primary_cyan"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Test Voice -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestVoice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Test Voice"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/secondary_purple"
+            app:cornerRadius="8dp"
+            app:icon="@drawable/ic_volume_on"
+            app:iconGravity="textStart"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvVoiceTestResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/hint_gray"
+            android:textSize="13sp"
+            android:layout_marginBottom="16dp" />
+
+        </LinearLayout>
+
+        <!-- ==================== ElevenLabs Section ==================== -->
+        <LinearLayout
+            android:id="@+id/elevenLabsSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ElevenLabs (Voice)"
+            android:textColor="@color/primary_cyan"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Premium AI voices with 70+ languages - Most expressive TTS"
+            android:textColor="@color/hint_gray"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ElevenLabs API Key -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ElevenLabs API Key"
+            android:textColor="@color/label_gray"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etElevenLabsApiKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input"
+            android:hint="sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            android:inputType="textPassword"
+            android:padding="14dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/hint_gray"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ElevenLabs Model Selection -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Model"
+            android:textColor="@color/label_gray"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <Spinner
+            android:id="@+id/spinnerElevenLabsModel"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_spinner"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ElevenLabs Voice Selection -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Voice"
+            android:textColor="@color/label_gray"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <Spinner
+            android:id="@+id/spinnerElevenLabsVoice"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_spinner"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Supports English, Hindi, Spanish, French, German, and 70+ languages"
+            android:textColor="@color/hint_gray"
+            android:textSize="11sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ElevenLabs Voice Settings -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Stability"
+                android:textColor="@color/label_gray"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvElevenLabsStability"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0.5"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/seekBarElevenLabsStability"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="50"
+            android:progressTint="@color/primary_cyan"
+            android:thumbTint="@color/primary_cyan"
+            android:layout_marginBottom="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Similarity Boost"
+                android:textColor="@color/label_gray"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvElevenLabsSimilarity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0.75"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/seekBarElevenLabsSimilarity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="75"
+            android:progressTint="@color/primary_cyan"
+            android:thumbTint="@color/primary_cyan"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Test ElevenLabs Voice -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestElevenLabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Test ElevenLabs Voice"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/accent_pink"
+            app:cornerRadius="8dp"
+            app:icon="@drawable/ic_volume_on"
+            app:iconGravity="textStart"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvElevenLabsTestResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/hint_gray"
+            android:textSize="13sp"
+            android:layout_marginBottom="16dp" />
+
+        </LinearLayout>
+
+        <!-- ==================== Smart Glasses Section ==================== -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_dark"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Smart Glasses"
+            android:textColor="@color/primary_cyan"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Connect Oudmon/HeyCyan smart glasses for vision"
+            android:textColor="@color/hint_gray"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Glasses Connection Status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_input"
+            android:padding="14dp"
+            android:layout_marginBottom="16dp">
+
+            <View
+                android:id="@+id/viewGlassesStatus"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:background="@drawable/status_indicator_disconnected" />
+
+            <TextView
+                android:id="@+id/tvGlassesStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:text="Not Connected"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvGlassesBattery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/hint_gray"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Scan/Connect/Disconnect Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScanGlasses"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Scan"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/secondary_purple"
+                app:cornerRadius="8dp"
+                android:layout_marginEnd="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDisconnectGlasses"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Disconnect"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/error_red"
+                app:cornerRadius="8dp"
+                android:enabled="false"
+                android:alpha="0.5" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvGlassesInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tap Scan to find nearby glasses"
+            android:textColor="@color/hint_gray"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Auto Image Capture Toggle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_input"
+            android:padding="14dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Auto Image Capture"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Auto-capture when you say 'what am I seeing', etc."
+                    android:textColor="@color/hint_gray"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchAutoCapture"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:thumbTint="@color/primary_cyan"
+                app:trackTint="@color/divider_dark" />
+        </LinearLayout>
+
+        <!-- Background Service Toggle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_input"
+            android:padding="14dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Run in Background"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Keep glasses connected when app is closed"
+                    android:textColor="@color/hint_gray"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchBackgroundService"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:thumbTint="@color/primary_cyan"
+                app:trackTint="@color/divider_dark" />
+        </LinearLayout>
+
+        <!-- Test Microphone Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestMic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🎤 Test Microphone"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/accent_pink"
+            app:cornerRadius="8dp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Microphone Test Result -->
+        <TextView
+            android:id="@+id/tvMicTestResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input"
+            android:padding="16dp"
+            android:text="Tap to test which microphone is being used"
+            android:textColor="@color/hint_gray"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:minHeight="120dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ==================== Wake Word Section ==================== -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_dark"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Wake Word (Always Listening)"
+            android:textColor="@color/primary_cyan"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Say a wake word to activate voice input hands-free"
+            android:textColor="@color/hint_gray"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Wake Word Enable Toggle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_input"
+            android:padding="14dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Enable Wake Word"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Continuously listen for wake word"
+                    android:textColor="@color/hint_gray"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchWakeWord"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:thumbTint="@color/primary_cyan"
+                app:trackTint="@color/divider_dark" />
+        </LinearLayout>
+
+        <!-- Wake Word Selection -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Wake Word"
+            android:textColor="@color/label_gray"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <Spinner
+            android:id="@+id/spinnerWakeWord"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_spinner"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Picovoice Access Key -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Picovoice Access Key (free at console.picovoice.ai)"
+            android:textColor="@color/label_gray"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etPicovoiceKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input"
+            android:hint="Your Picovoice access key"
+            android:inputType="textPassword"
+            android:padding="14dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/hint_gray"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Wake Word Status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <View
+                android:id="@+id/viewWakeWordStatus"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/status_indicator_disconnected" />
+
+            <TextView
+                android:id="@+id/tvWakeWordStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Wake word disabled"
+                android:textColor="@color/hint_gray"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Available wake words: Jarvis, Computer, Alexa, Hey Google, OK Google, Hey Siri, Picovoice, Porcupine, Bumblebee, Blueberry, Grapefruit, Grasshopper, Terminator"
+            android:textColor="@color/hint_gray"
+            android:textSize="11sp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ==================== System Prompt Section ==================== -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_dark"
+            android:layout_marginBottom="24dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="System Prompt"
+                android:textColor="@color/primary_cyan"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnResetPrompt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Reset"
+                android:textColor="@color/primary_cyan"
+                android:textSize="13sp"
+                android:padding="8dp" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etSystemPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="120dp"
+            android:background="@drawable/bg_input"
+            android:hint="Customize AI personality..."
+            android:inputType="textMultiLine"
+            android:gravity="top"
+            android:padding="14dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/hint_gray"
+            android:layout_marginBottom="32dp" />
+
+        <!-- Save Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Save Settings"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:backgroundTint="@color/primary_cyan"
+            app:cornerRadius="12dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="32dp" />
+
+    </LinearLayout>
+</ScrollView>

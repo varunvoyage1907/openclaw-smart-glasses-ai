@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">HeyCyan SDK</string>
+    <string name="text_1">Scan</string>
+    <string name="text_2">Reconnect</string>
+    <string name="text_3">Disconnect</string>
+    <string name="text_4">Sync Time</string>
+    <string name="text_22">Connecting...</string>
+    <string name="text_5">Get Version</string>
+    <string name="text_6">Take Photo</string>
+    <string name="text_7">Video Recording</string>
+    <string name="text_8">Audio Recording</string>
+    <string name="text_9">AI Photo Recognition</string>
+    <string name="text_10">BT Pairing</string>
+    <string name="text_11">Register Listener</string>
+    <string name="text_12">Battery</string>
+    <string name="text_13">Read Volume</string>
+    <string name="text_14">Get Media Count</string>
+    <string name="text_15">BLE+WiFi P2P Download</string>
+</resources>

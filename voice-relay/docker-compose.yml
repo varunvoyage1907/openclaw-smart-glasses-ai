@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  voice-relay:
+    build: .
+    container_name: voice-relay
+    ports:
+      - "8765:8765"
+    environment:
+      # OpenClaw connection (your existing server)
+      - OPENCLAW_URL=ws://76.13.247.120:59269
+      - OPENCLAW_TOKEN=${OPENCLAW_TOKEN}
+      
+      # Sarvam TTS API
+      - SARVAM_API_KEY=${SARVAM_API_KEY}
+      - SARVAM_VOICE=shubh
+      - SARVAM_LANGUAGE=hi-IN
+      
+      # Server config
+      - VOICE_RELAY_PORT=8765
+    
+    # Use host network to access OpenClaw on same server
+    network_mode: "host"
+    restart: unless-stopped
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

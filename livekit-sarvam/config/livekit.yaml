@@ -1,0 +1,36 @@
+# LiveKit Server Configuration
+# For development/self-hosted deployment
+
+port: 7880
+rtc:
+  port_range_start: 50000
+  port_range_end: 60000
+  tcp_port: 7881
+  use_external_ip: true
+
+# API Keys for authentication
+keys:
+  devkey: secret
+
+# Logging
+logging:
+  level: info
+  pion_level: warn
+
+# Room settings
+room:
+  empty_timeout: 300
+  max_participants: 50
+
+# Turn server (optional, for NAT traversal)
+# turn:
+#   enabled: true
+#   domain: your-domain.com
+#   tls_port: 5349
+#   udp_port: 3478
+
+# Webhook configuration (optional)
+# webhook:
+#   urls:
+#     - https://your-webhook-endpoint.com/livekit
+#   api_key: webhook_key

@@ -1,0 +1,89 @@
+# === iOS / Xcode ===
+*.xcuserstate
+*.xccheckout
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+!default.pbxuser
+!default.mode1v3
+!default.mode2v3
+!default.perspectivev3
+xcuserdata/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+Pods/
+Podfile.lock
+.build/
+Package.resolved
+
+# === Android ===
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+.gradle/
+build/
+local.properties
+proguard/
+.navigation/
+captures/
+*.iml
+.idea/
+*.jks
+*.keystore
+.externalNativeBuild
+.cxx/
+google-services.json
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+.eggs/
+
+# === General ===
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# === Secrets (IMPORTANT) ===
+secrets.properties
+*.secret
+.env
+.env.local
+*.pem
+
+# === Test/Temp files ===
+*.wav
+*.tar.gz
+test_output.*
+
+# === IDE ===
+.vscode/
+.claude/
+
+# === Project specific ===
+API_KEYS_AND_CONFIG*.md
+errors.md
